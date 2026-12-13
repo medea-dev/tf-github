@@ -9,5 +9,5 @@ output "team_id" {
 }
 
 output "team_slug" {
-  value = github_team.self.id
+  value = github_team.self.slug
 }
