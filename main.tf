@@ -47,6 +47,16 @@ locals {
       }) if l.over != null
     }
   }
+
+  # labels merge by name, each label's fields one level deep; null drops it
+  base_labels = try(local.defaults.labels, {})
+  repo_labels = {
+    for repo, data in local.all_repos : repo => {
+      for name, label in merge(local.base_labels, try(data.labels, {})) :
+      name => merge(try(local.base_labels[name], {}), label)
+      if label != null
+    }
+  }
 }
 
 module "teams" {
@@ -66,6 +76,7 @@ module "repos" {
   repo_name = each.key
   repo_data = try(each.value, {})
   rulesets  = local.repo_rulesets[each.key]
+  labels    = local.repo_labels[each.key]
 
   teams = {
     for team_name, team in module.teams :

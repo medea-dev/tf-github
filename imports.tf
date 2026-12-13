@@ -17,3 +17,23 @@ import {
   to       = module.repos[each.key].github_repository_ruleset.rulesets["main"]
   id       = "${each.key}:${each.value}"
 }
+
+# One-off adoption of labels that already exist, from scripts/snapshot-labels.sh.
+# Only labels the config manages are imported; the rest stay unmanaged. Repos
+# missing from the snapshot (made after it ran) just get their labels created.
+locals {
+  existing_labels = jsondecode(file("${path.module}/existing-labels.json"))
+
+  label_imports = merge([
+    for repo, names in local.existing_labels : {
+      for name in setintersection(names, keys(try(local.repo_labels[repo], {}))) :
+      "${repo}:${name}" => { repo = repo, name = name }
+    }
+  ]...)
+}
+
+import {
+  for_each = local.label_imports
+  to       = module.repos[each.value.repo].github_issue_label.standard[each.value.name]
+  id       = each.key
+}

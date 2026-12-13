@@ -63,3 +63,12 @@ variable "rulesets" {
     error_message = "Unsupported rule type in rulesets; add it to modules/repo/main.tf before using it."
   }
 }
+
+variable "labels" {
+  description = "Fully merged labels for the repo (name -> label), as built in the root main.tf"
+  type = map(object({
+    color       = string
+    description = optional(string)
+  }))
+  default = {}
+}
