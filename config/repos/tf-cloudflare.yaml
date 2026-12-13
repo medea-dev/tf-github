@@ -4,7 +4,7 @@ owner: infrastructure
 topics:
   - opentofu
   - infrastructure
-  - github
+  - cloudflare
 
 # Layered on top of config/defaults.yaml.
 rulesets:
