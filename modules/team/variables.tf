@@ -5,7 +5,7 @@ variable "team_name" {
 
 variable "team_data" {
   description = "The data for the team"
-  type        = object({
+  type = object({
     description = optional(string)
     privacy     = optional(string, "closed")
     members     = optional(list(string), [])
