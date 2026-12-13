@@ -20,3 +20,15 @@ resource "github_repository" "self" {
 
   topics = try(var.repo_data.topics, [])
 }
+
+resource "github_repository_collaborators" "collaborators" {
+  repository = github_repository.self.name
+
+  dynamic "team" {
+    for_each = var.teams
+    content {
+      permission = var.repo_data.owner == team.key ? "maintain" : "push"
+      team_id    = team.value
+    }
+  }
+}

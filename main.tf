@@ -32,16 +32,9 @@ module "repos" {
 
   repo_name = each.key
   repo_data = try(each.value, {})
-}
 
-import {
-  for_each = local.all_teams
-  to       = module.teams[each.key].github_team.self
-  id       = each.key
-}
-
-import {
-  for_each = local.all_repos
-  to       = module.repos[each.key].github_repository.self
-  id       = each.key
+  teams = {
+    for team_name, team in module.teams :
+    team_name => team.team_id
+  }
 }
