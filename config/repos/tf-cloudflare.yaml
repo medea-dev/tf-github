@@ -1,2 +1,6 @@
 ---
 description: OpenTofu IaC for our Cloudflare account.
+topics:
+  - opentofu
+  - infrastructure
+  - github
