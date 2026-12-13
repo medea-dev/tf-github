@@ -18,6 +18,15 @@ resource "github_repository" "self" {
 
   auto_init = false
 
+  security_and_analysis {
+    advanced_security {
+      status = "disabled"
+    }
+    secret_scanning {
+      status = "disabled"
+    }
+  }
+
   topics = try(var.repo_data.topics, [])
 }
 
