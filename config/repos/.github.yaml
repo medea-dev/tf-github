@@ -1,0 +1,5 @@
+---
+description: Shared configuration for all Medea repositories.
+topics:
+  - safe-settings
+  - config

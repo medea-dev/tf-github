@@ -1,0 +1,8 @@
+[env]
+_.file = "{{ config_root }}/.env"
+
+[tools]
+hk = "2.16.0"
+jactionlint = "2.7.1"
+"npm:cf" = "0.15.0"
+shellcheck = "0.12.0"

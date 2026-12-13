@@ -1,0 +1,6 @@
+---
+description: OpenTofu IaC for our GitHub organisation.
+topics:
+  - opentofu
+  - infrastructure
+  - github
