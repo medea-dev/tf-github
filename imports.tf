@@ -34,6 +34,6 @@ locals {
 
 import {
   for_each = local.label_imports
-  to       = module.repos[each.value.repo].github_issue_label.standard[each.value.name]
+  to       = module.repos[each.value.repo].github_issue_label.self[each.value.name]
   id       = each.key
 }
