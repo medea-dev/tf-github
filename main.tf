@@ -14,6 +14,39 @@ locals {
     for repo_file in local.all_repo_files : trimsuffix(basename(repo_file), ".yaml") =>
     yamldecode(file("${path.module}/config/repos/${repo_file}"))
   }
+
+  # org-wide base layer; see the header of config/defaults.yaml for the rules
+  defaults      = yamldecode(file("${path.module}/config/defaults.yaml"))
+  base_rulesets = try(local.defaults.rulesets, {})
+
+  # pair each repo's ruleset overrides with the base ruleset of the same name.
+  # `over` is null when the repo sets `<name>: null`, which opts it out.
+  ruleset_layers = {
+    for repo, data in local.all_repos : repo => {
+      for name in setunion(keys(local.base_rulesets), keys(try(data.rulesets, {}))) : name => {
+        base = try(local.base_rulesets[name], {})
+        over = try(data.rulesets[name], {})
+      }
+    }
+  }
+
+  # try(merge(...), v) rather than a conditional: a bool rule and an object rule
+  # don't unify, and try() doesn't need them to.
+  repo_rulesets = {
+    for repo, layers in local.ruleset_layers : repo => {
+      for name, l in layers : name => merge(l.base, l.over, {
+        bypass_actors = {
+          for key, actor in merge(try(l.base.bypass_actors, {}), try(l.over.bypass_actors, {})) :
+          key => actor if actor != null
+        }
+        rules = {
+          for type, rule in merge(try(l.base.rules, {}), try(l.over.rules, {})) :
+          type => try(merge(l.base.rules[type], rule), rule)
+          if rule != null && rule != false
+        }
+      }) if l.over != null
+    }
+  }
 }
 
 module "teams" {
@@ -32,6 +65,7 @@ module "repos" {
 
   repo_name = each.key
   repo_data = try(each.value, {})
+  rulesets  = local.repo_rulesets[each.key]
 
   teams = {
     for team_name, team in module.teams :
