@@ -39,6 +39,6 @@ variable "repo_data" {
 
 variable "teams" {
   description = "The teams that have access to the repo (name -> id)"
-  type = map(string)
-  default = {}
+  type        = map(string)
+  default     = {}
 }
