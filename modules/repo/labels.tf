@@ -1,4 +1,4 @@
-resource "github_issue_label" "standard" {
+resource "github_issue_label" "self" {
   for_each = var.labels
 
   repository = github_repository.self.name
