@@ -7,6 +7,7 @@ variable "repo_data" {
   description = "The data for the repo"
   type = object({
     description = optional(string)
+    owner       = optional(string)
     visibility  = optional(string, "public")
     topics      = optional(list(string), [])
 
@@ -34,4 +35,10 @@ variable "repo_data" {
       allow_auto_merge   = true
     })
   })
+}
+
+variable "teams" {
+  description = "The teams that have access to the repo (name -> id)"
+  type = map(string)
+  default = {}
 }

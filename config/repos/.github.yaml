@@ -1,5 +1,6 @@
 ---
 description: Shared configuration for all Medea repositories.
+owner: infrastructure
 topics:
   - safe-settings
   - config
