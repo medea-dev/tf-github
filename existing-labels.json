@@ -1,0 +1,84 @@
+{
+  "branding": [
+    "accessibility",
+    "autorelease: pending",
+    "autorelease: tagged",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "medea.systems": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "pki-ops": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "rfd": [
+    "state: abandoned",
+    "state: committed",
+    "state: discussion",
+    "state: ideation",
+    "state: prediscussion",
+    "state: published"
+  ],
+  "tf-cloudflare": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "tf-github": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  ".github": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ]
+}
