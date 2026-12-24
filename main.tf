@@ -19,13 +19,20 @@ locals {
   defaults      = yamldecode(file("${path.module}/config/defaults.yaml"))
   base_rulesets = try(local.defaults.rulesets, {})
 
+  ruleset_overrides = {
+    for repo, data in local.all_repos : repo => merge(
+      { for name, ruleset in local.defaults.soft_fork_rulesets : name => ruleset if try(data.soft_fork, false) },
+      try(data.rulesets, {})
+    )
+  }
+
   # pair each repo's ruleset overrides with the base ruleset of the same name.
   # `over` is null when the repo sets `<name>: null`, which opts it out.
   ruleset_layers = {
-    for repo, data in local.all_repos : repo => {
-      for name in setunion(keys(local.base_rulesets), keys(try(data.rulesets, {}))) : name => {
+    for repo, overrides in local.ruleset_overrides : repo => {
+      for name in setunion(keys(local.base_rulesets), keys(overrides)) : name => {
         base = try(local.base_rulesets[name], {})
-        over = try(data.rulesets[name], {})
+        over = try(overrides[name], {})
       }
     }
   }

@@ -1,0 +1,4 @@
+---
+description: Medea Raspberry Pi overlay, soft fork of siderolabs/sbc-raspberrypi
+owner: development
+soft_fork: true

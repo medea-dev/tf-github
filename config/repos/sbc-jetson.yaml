@@ -1,0 +1,4 @@
+---
+description: Medea NVIDIA Jetson overlay, soft fork of siderolabs/sbc-jetson
+owner: development
+soft_fork: true

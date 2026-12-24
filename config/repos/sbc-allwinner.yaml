@@ -1,0 +1,4 @@
+---
+description: Medea Allwinner overlay, soft fork of siderolabs/sbc-allwinner
+owner: development
+soft_fork: true

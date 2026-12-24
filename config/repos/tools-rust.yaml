@@ -1,0 +1,4 @@
+---
+description: Medea Rust build tools, soft fork of siderolabs/tools-rust
+owner: infrastructure
+soft_fork: true

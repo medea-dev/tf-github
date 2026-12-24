@@ -1,0 +1,4 @@
+---
+description: BuildKit frontend for Medea Pkgfiles, soft fork of siderolabs/bldr
+owner: infrastructure
+soft_fork: true

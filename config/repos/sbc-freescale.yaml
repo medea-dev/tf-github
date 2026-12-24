@@ -1,0 +1,4 @@
+---
+description: Medea Freescale overlay, soft fork of siderolabs/sbc-freescale
+owner: development
+soft_fork: true
