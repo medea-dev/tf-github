@@ -5,3 +5,15 @@ topics:
   - governance
   - rfc
   - rfd
+
+# RFD lifecycle, on top of the labels from config/defaults.yaml.
+labels:
+  "state: prediscussion": { color: "09e9e0" }
+  "state: ideation": { color: "09e9e0" }
+  "state: discussion": { color: "d4aed3" }
+  "state: published": { color: "5319e7" }
+  "state: committed": { color: "5319e7" }
+  "state: abandoned": { color: "18181b" }
+  rfd-preview:
+    color: "bfd4f2"
+    description: "Maintainers: Add this label to a PR to trigger a preview run in the RFDs site & API."

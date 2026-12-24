@@ -42,3 +42,33 @@ variable "teams" {
   type        = map(string)
   default     = {}
 }
+
+variable "rulesets" {
+  description = "Fully merged rulesets for the repo (name -> ruleset), as built in the root main.tf"
+  type        = any
+  default     = {}
+
+  # `any` so a rule can be a bool or an object, but that also means a typo'd
+  # rule type would be silently ignored by main.tf. Fail loudly instead.
+  validation {
+    condition = alltrue([
+      for ruleset in values(var.rulesets) : alltrue([
+        for type in keys(try(ruleset.rules, {})) : contains([
+          "creation", "update", "deletion", "non_fast_forward",
+          "required_linear_history", "required_signatures",
+          "pull_request", "required_status_checks", "merge_queue",
+        ], type)
+      ])
+    ])
+    error_message = "Unsupported rule type in rulesets; add it to modules/repo/main.tf before using it."
+  }
+}
+
+variable "labels" {
+  description = "Fully merged labels for the repo (name -> label), as built in the root main.tf"
+  type = map(object({
+    color       = string
+    description = optional(string)
+  }))
+  default = {}
+}
