@@ -1,0 +1,4 @@
+---
+description: Medea Rockchip overlay, soft fork of siderolabs/sbc-rockchip
+owner: development
+soft_fork: true

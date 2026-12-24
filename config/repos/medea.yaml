@@ -1,0 +1,5 @@
+---
+description: Medea OS, soft fork of siderolabs/talos
+owner: development
+topics: [medea, kubernetes, operating-system]
+soft_fork: true

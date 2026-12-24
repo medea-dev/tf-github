@@ -1,0 +1,4 @@
+---
+description: Medea OS packages and kernel, soft fork of siderolabs/pkgs
+owner: infrastructure
+soft_fork: true

@@ -1,33 +1,48 @@
+locals {
+  merge_options = var.repo_data.soft_fork ? {
+    allow_merge_commit = false
+    allow_squash_merge = false
+    allow_rebase_merge = true
+    allow_auto_merge   = false
+  } : var.repo_data.merge_options
+}
+
 resource "github_repository" "self" {
   name        = var.repo_name
-  description = try(var.repo_data.description, null)
-  visibility  = try(var.repo_data.visibility, "public")
+  description = var.repo_data.description
+  visibility  = var.repo_data.visibility
 
-  has_issues      = try(var.repo_data.features.issues, true)
-  has_discussions = try(var.repo_data.features.discussions, false)
-  has_projects    = try(var.repo_data.features.projects, true)
-  has_wiki        = try(var.repo_data.features.wiki, true)
+  has_issues      = var.repo_data.features.issues
+  has_discussions = var.repo_data.features.discussions
+  has_projects    = var.repo_data.features.projects
+  has_wiki        = var.repo_data.features.wiki
 
-  allow_merge_commit = try(var.repo_data.merge_options.allow_merge_commit, false)
-  allow_rebase_merge = try(var.repo_data.merge_options.allow_rebase_merge, false)
-  allow_auto_merge   = try(var.repo_data.merge_options.allow_auto_merge, false)
+  allow_merge_commit = local.merge_options.allow_merge_commit
+  allow_rebase_merge = local.merge_options.allow_rebase_merge
+  allow_auto_merge   = local.merge_options.allow_auto_merge
 
-  allow_squash_merge          = try(var.repo_data.merge_options.allow_squash_merge, true)
-  squash_merge_commit_title   = "PR_TITLE"
-  squash_merge_commit_message = "PR_BODY"
+  allow_squash_merge          = local.merge_options.allow_squash_merge
+  squash_merge_commit_title   = local.merge_options.allow_squash_merge ? "PR_TITLE" : null
+  squash_merge_commit_message = local.merge_options.allow_squash_merge ? "PR_BODY" : null
 
   auto_init = false
 
-  security_and_analysis {
-    advanced_security {
-      status = "disabled"
-    }
-    secret_scanning {
-      status = "disabled"
-    }
-  }
+  topics = var.repo_data.topics
+}
 
-  topics = try(var.repo_data.topics, [])
+resource "github_actions_repository_permissions" "self" {
+  count = var.repo_data.soft_fork || var.repo_data.actions_enabled != null ? 1 : 0
+
+  repository      = github_repository.self.name
+  enabled         = var.repo_data.actions_enabled == true
+  allowed_actions = var.repo_data.actions_enabled == true ? "all" : null
+}
+
+resource "github_branch_default" "self" {
+  count = var.repo_data.default_branch == null ? 0 : 1
+
+  repository = github_repository.self.name
+  branch     = var.repo_data.default_branch
 }
 
 resource "github_repository_collaborators" "collaborators" {

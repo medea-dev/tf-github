@@ -1,0 +1,4 @@
+---
+description: Medea image overlays, soft fork of siderolabs/overlays
+owner: development
+soft_fork: true

@@ -1,0 +1,4 @@
+---
+description: Medea system extensions, soft fork of siderolabs/extensions
+owner: development
+soft_fork: true
