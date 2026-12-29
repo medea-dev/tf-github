@@ -57,9 +57,21 @@ rulesets:
         require_code_owner_review: true
         require_last_push_approval: false
         required_review_thread_resolution: false
-        # Squash only, matching every repo's merge settings.
         allowed_merge_methods:
           - squash
+
+soft_fork_rulesets:
+  main:
+    rules:
+      pull_request:
+        allowed_merge_methods: [rebase]
+  release:
+    conditions:
+      ref_name:
+        include: ["refs/heads/medea/release-*"]
+    rules:
+      deletion: true
+      non_fast_forward: true
 
 # Labels every repo gets, keyed by name. A repo's own `labels:` merges on top:
 # a new key adds a label, an existing one overrides its fields, null drops it.

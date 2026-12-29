@@ -38,6 +38,7 @@
     "wontfix"
   ],
   "rfd": [
+    "rfd-preview",
     "state: abandoned",
     "state: committed",
     "state: discussion",
@@ -70,6 +71,18 @@
     "wontfix"
   ],
   ".github": [
+    "accessibility",
+    "bug",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "question",
+    "wontfix"
+  ],
+  "rfd-svc": [
     "accessibility",
     "bug",
     "documentation",

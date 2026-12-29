@@ -1,12 +1,12 @@
-# One-off adoption of the `main` rulesets safe-settings created, so the first
-# apply takes them over instead of creating duplicates. Delete after it lands.
-# pki-ops has none yet and gets a fresh one.
+# Adopt existing `main` rulesets to avoid duplicates. Remove after a successful apply.
 locals {
   safe_settings_rulesets = {
     ".github"       = 29149413
     "branding"      = 29360294
     "medea.systems" = 29360293
+    "pki-ops"       = 29535325
     "rfd"           = 29149412
+    "rfd-svc"       = 29535326
     "tf-cloudflare" = 29423568
     "tf-github"     = 29431812
   }
